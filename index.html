@@ -167,13 +167,14 @@ dialog::backdrop{background:rgb(12 14 18/.6)}
 <div><dt><span lang="es">Correo</span><span lang="en">Email</span></dt><dd><button type="button" class="lk" id="write"></button></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/diego-orta-rodr%C3%ADguez-9a8a061a0/">Diego Orta Rodríguez</a></dd></div>
 <div><dt>GitHub</dt><dd><a href="https://github.com/diegoorta4">diegoorta4</a></dd></div>
+<div><dt>CV</dt><dd><button type="button" class="lk" id="cvc"><span lang="es">Descargar en PDF</span><span lang="en">Download as PDF</span></button></dd></div>
 </dl>
 </section>
 
 <form class="pick" id="pick" autocomplete="off" hidden>
 <label for="sel"><span lang="es">Selección</span><span lang="en">Selection</span> . . . :</label><input id="sel" inputmode="numeric" maxlength="2"><button class="ent"><span lang="es">Intro</span><span lang="en">Enter</span></button>
 </form>
-<div class="keys" id="keys" hidden><button type="button" id="f3">F3=Sign off</button><button type="button" id="f8"><span lang="es">F8=English</span><span lang="en">F8=Español</span></button><button type="button" id="cv">F9=Download CV</button><button type="button" id="f12"><span lang="es">F12=Anterior</span><span lang="en">F12=Previous</span></button><button type="button" id="f21"><span lang="es">F21=Mandatos</span><span lang="en">F21=Commands</span></button></div>
+<div class="keys" id="keys" hidden><button type="button" id="f3">F3=Sign off</button><button type="button" id="f8"><span lang="es">F8=English</span><span lang="en">F8=Español</span></button><button type="button" id="cv"><span lang="es">F9=Descargar CV</span><span lang="en">F9=Download CV</span></button><button type="button" id="f12"><span lang="es">F12=Anterior</span><span lang="en">F12=Previous</span></button><button type="button" id="f21"><span lang="es">F21=Mandatos</span><span lang="en">F21=Commands</span></button></div>
 <p id="msg" role="status"></p>
 <dialog id="win" aria-labelledby="wint">
 <form class="cl" id="cl" autocomplete="off">
@@ -273,7 +274,7 @@ $('mf').noValidate=true;
 $('mf').addEventListener('submit',e=>{e.preventDefault();if(!KEY)draft(false);else if(!$('send').disabled)send()});
 $('app').addEventListener('click',()=>draft(false));
 $('gm').addEventListener('click',()=>draft(true));$('mx').addEventListener('click',back);
-for(const [id,fn] of [['f3',exit],['f8',flip],['lang',flip],['f12',back],['f21',prompt],['f9',recall],['cv',cv],['wx',back]])$(id).addEventListener('click',fn);
+for(const [id,fn] of [['f3',exit],['f8',flip],['lang',flip],['f12',back],['f21',prompt],['f9',recall],['cv',cv],['cvc',cv],['wx',back]])$(id).addEventListener('click',fn);
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   // On a 5250 keyboard F13 to F24 are Shift+F1 to F12.
